@@ -1,0 +1,52 @@
+{
+  "genomes": {
+    "GRCz11": { "url": "../data/zf.chrom.sizes" }
+  },
+
+  "resolve": { "scale": { "x": "independent" }, "axis": { "x": "independent" } },
+
+  "vconcat": [
+    {
+      "title": "Zebrafish (GRCz11)",
+      "height": 100,
+      "data": {
+        "url": "../data/zf_genes.tsv",
+        "format": { "type": "tsv", "parse": { "start": "integer", "end": "integer" } }
+      },
+      "encoding": {
+        "x": { "chrom": "chrom", "pos": "start", "type": "locus",
+               "scale": { "assembly": "GRCz11", "name": "zf" } },
+        "x2": { "chrom": "chrom", "pos": "end" },
+        "y": { "field": "strand", "type": "nominal",
+               "scale": { "domain": ["+", "-"], "padding": 0.3 } }
+      },
+      "layer": [
+        { "mark": { "type": "rect", "minWidth": 1 },
+          "encoding": { "color": { "value": "#4c78a8" } } },
+        { "mark": { "type": "text", "align": "center", "baseline": "middle", "paddingX": 4, "tooltip": null },
+          "encoding": { "text": { "field": "name" }, "color": { "value": "white" } } }
+      ]
+    },
+    {
+      "title": "Mouse (mm10 / GRCm38)",
+      "height": 100,
+      "data": {
+        "url": "../data/mm_genes.tsv",
+        "format": { "type": "tsv", "parse": { "start": "integer", "end": "integer" } }
+      },
+      "encoding": {
+        "x": { "chrom": "chrom", "pos": "start", "type": "locus",
+               "scale": { "assembly": "mm10", "name": "mm" } },
+        "x2": { "chrom": "chrom", "pos": "end" },
+        "y": { "field": "strand", "type": "nominal",
+               "scale": { "domain": ["+", "-"], "padding": 0.3 } }
+      },
+      "layer": [
+        { "mark": { "type": "rect", "minWidth": 1 },
+          "encoding": { "color": { "value": "#e45756" } } },
+        { "mark": { "type": "text", "align": "center", "baseline": "middle", "paddingX": 4, "tooltip": null },
+          "encoding": { "text": { "field": "name" }, "color": { "value": "white" } } }
+      ]
+    }
+  ]
+}
