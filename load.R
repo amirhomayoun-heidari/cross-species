@@ -36,3 +36,13 @@ p1 <- ggplot(meta, aes(x = time_points, fill = major)) +
 ggsave("figure/composition_by_stage.png", p1, width = 9, height = 5)
 
 
+#Fig 2 
+tab  <- table(meta$LibID, meta$major)
+prop <- as.data.frame(prop.table(tab, margin = 1))
+colnames(prop) <- c("LibID", "celltype", "fraction")
+prop <- merge(prop, unique(meta[, c("LibID", "time_points")]), by = "LibID")
+p2 <- ggplot(prop, aes(x = time_points, y = fraction)) +
+  geom_point() +
+  facet_wrap(~ celltype, scales = "free_y") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave("figure/composition_per_library.png", p2, width = 12, height = 8)
