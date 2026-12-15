@@ -34,3 +34,31 @@ ggsave("figure/dotplot_markers.png", p3, width = 10, height = 8, bg = "white")
 # 6. Gene expression on the UMAP --------------------------------------
 p4 <- FeaturePlot(obj, features = c("nppa", "col12a1a"))
 ggsave("figure/featureplot_nppa_col12a1a.png", p4, width = 12, height = 5, bg = "white")
+
+
+# 7. QC per library -----------------------------------------------------
+obj[["percent.mt"]] <- PercentageFeatureSet(obj, pattern = "^mt-")
+p5 <- VlnPlot(obj, features = c("nFeature_RNA", "nCount_RNA", "percent.mt"),
+              group.by = "LibID", pt.size = 0, ncol = 1)
+ggsave("figure/qc_violin_per_library.png", p5, width = 12, height = 12, bg = "white")
+
+
+
+p6 <- DimPlot(
+  obj,
+  reduction = "umap",
+  group.by = "annotation",
+  split.by = "time_points",
+  ncol = 4
+)
+
+ggsave("figure/gp.png", p6, width = 12, height = 12, bg = "white")
+
+
+p7 <- FeaturePlot(
+  obj,
+  features = "col12a1a",
+  split.by = "time_points",
+  ncol = 4
+)
+ggsave("figure/one_gene_over_time.png", p7, width = 20, height = 20, bg = "white")
