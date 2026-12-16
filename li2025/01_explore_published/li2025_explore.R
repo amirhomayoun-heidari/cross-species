@@ -3,12 +3,13 @@
 # Data: Zenodo 14991776, file scRNA-seq-regeneration.rds
 
 # 1. Setup ------------------------------------------------------------
-setwd("/ceph/ibmi/it/projects/Amir_li2025/cross-species")
+setwd("/ceph/ibmi/it/projects/Amir_li2025/cross-species/li2025/01_explore_published")
+
 library(Seurat)
 library(ggplot2)
 
 # 2. Load the object and look at it -----------------------------------
-obj <- readRDS("data/li2025/scRNA-seq-regeneration.rds")
+obj <- readRDS("../../data/li2025/scRNA-seq-regeneration.rds")
 obj                        # cells, genes, layers, reductions
 head(rownames(obj))        # how genes are named
 colnames(obj@meta.data)    # what is recorded per cell
