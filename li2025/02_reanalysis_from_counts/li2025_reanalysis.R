@@ -58,3 +58,8 @@ ggsave("figure/pca_annotation.png", p3, width = 10, height = 7, bg = "white")
 
 
 
+# 6. Neighbours, clusters, UMAP ----------------------------------------------
+n_pcs <- 30
+sub <- FindNeighbors(sub, dims = 1:n_pcs)
+sub <- FindClusters(sub, resolution = 1.0)
+sub <- RunUMAP(sub, dims = 1:n_pcs)
